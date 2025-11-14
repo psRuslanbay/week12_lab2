@@ -1,0 +1,36 @@
+#include <iostream>
+using namespace std;
+
+bool is_minrored(const int* a, const int* b, int size) {
+    for (int i = 0; i < size; i++) {
+        if (*a != *b) {
+            return false;
+        }
+        a++;
+        b--;
+    }
+    return true;
+}
+
+int main() {
+    int n;
+    cout << "Enter size of array: ";
+    cin >> n;
+    
+    int arr1[n];
+    int arr2[n];
+    
+    cout << "Enter first array elements: ";
+    for (int i = 0; i < n; i++) {
+        cin >> arr1[i];
+    }
+    
+    cout << "Enter second array elements: ";
+    for (int i = 0; i < n; i++) {
+        cin >> arr2[i];
+    }
+    
+    cout << is_minrored(arr1, &arr2[n-1], n);
+    
+    return 0;
+}
